@@ -109,7 +109,10 @@ pub async fn search_packages(
             {
                 Ok(result) => result.packages,
                 Err(err) => {
-                    warn!("Search in '{named}' failed: {}", format_error_chain(&err));
+                    warn!(
+                        "Search in '{named}' failed: {}",
+                        format_error_chain(&err.into())
+                    );
                     continue;
                 }
             };

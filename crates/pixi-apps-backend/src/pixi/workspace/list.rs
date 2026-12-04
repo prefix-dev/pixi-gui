@@ -30,7 +30,7 @@ pub async fn list_packages(
             .unwrap()
             .map(PixiPlatformName::from);
 
-        let packages = utils::workspace_context(session, workspace)
+        let (packages, _platform) = utils::workspace_context(session, workspace)
             .await?
             .list_packages(
                 regex,
