@@ -38,6 +38,7 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       className={cn(
         "flex items-center gap-pfx-s border-transparent border-b-2 p-pfx-m font-body font-semibold duration-300 ease-out [&_svg:not([class*='size-'])]:size-pfx-nav",
+        "outline-none focus-visible:bg-pfxgsl-200 dark:focus-visible:bg-pfxgsd-600",
         "data-[state=active]:border-pfx-primary",
         "data-[state=inactive]:text-pfxl-text-contrast-medium data-[state=inactive]:hover:border-pfxl-text-contrast-high data-[state=inactive]:hover:text-pfxl-text",
         "dark:data-[state=inactive]:text-pfxd-text-contrast-medium dark:data-[state=inactive]:hover:border-pfxd-text-contrast-high dark:data-[state=inactive]:hover:text-pfxd-text",
