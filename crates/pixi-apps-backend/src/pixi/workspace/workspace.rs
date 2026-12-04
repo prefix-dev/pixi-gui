@@ -280,12 +280,15 @@ pub async fn feature_by_task(
     task: &str,
     environment: &str,
 ) -> Result<Option<FeatureName>, Error> {
-    Ok(utils::workspace_context(session, workspace)
-        .await?
-        .feature_by_task(
-            &task.into(),
-            &EnvironmentName::from_str(environment).unwrap(),
-        )
+    let context = utils::workspace_context(session, workspace).await?;
+    let environment = EnvironmentName::from_str(environment).unwrap();
+    // Resolve platform-specific tasks for the best platform, like `list_tasks` does
+    let platform = context
+        .workspace()
+        .environment(&environment)
+        .and_then(|environment| environment.best_declared_platform());
+    Ok(context
+        .feature_by_task(&task.into(), &environment, platform)
         .await)
 }
 
