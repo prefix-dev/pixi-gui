@@ -23,7 +23,7 @@ getrandom = "0.4"
 graphql_client = "0.16"
 humantime = "2.3"
 indexmap = "2"
-jsonwebtoken = { version = "11", default-features = false, features = [
+jsonwebtoken = { version = "12", default-features = false, features = [
   "aws_lc_rs",
 ] }
 libc = "0.2"
@@ -32,7 +32,7 @@ log = "0.4"
 memchr = "2.8.3"
 memory-serve = "2"
 miette = "7"
-nix = "0.31.3"
+nix = "0.32.0"
 notify = "8"
 notify-debouncer-full = "0.7"
 open = "5"
