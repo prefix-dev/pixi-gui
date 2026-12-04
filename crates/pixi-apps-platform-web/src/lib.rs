@@ -301,7 +301,7 @@ impl Server {
 
     /// Whether the login has a valid signature, and isn't expired
     fn is_valid_login(&self, login: &str) -> bool {
-        let key = DecodingKey::from_secret(&self.key);
+        let key = DecodingKey::from_secret(&self.key).expect("login key is not empty");
         jsonwebtoken::decode::<LoginClaims>(login, &key, &Validation::default()).is_ok()
     }
 
@@ -311,7 +311,7 @@ impl Server {
         let claims = LoginClaims {
             exp: jsonwebtoken::get_current_timestamp() + LOGIN_DURATION.as_secs(),
         };
-        let key = EncodingKey::from_secret(&self.key);
+        let key = EncodingKey::from_secret(&self.key).expect("login key is not empty");
         jsonwebtoken::encode(&Header::default(), &claims, &key).unwrap()
     }
 

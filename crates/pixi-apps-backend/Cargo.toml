@@ -15,7 +15,7 @@ libc.workspace = true
 log.workspace = true
 memchr.workspace = true
 miette.workspace = true
-nix.workspace = true
+nix = { workspace = true, features = ["signal"] }
 notify.workspace = true
 notify-debouncer-full.workspace = true
 percent-encoding.workspace = true
