@@ -120,6 +120,23 @@ build-packages = "python scripts/build_packages.py"
 upload-packages = "python scripts/upload_packages.py"
 
 #
+# Feature: Installer
+#
+
+[feature.installer]
+platforms = ["osx-arm64", "osx-64", "win-64"]
+
+# No conda compilers on purpose: the installers are used outside of conda environments,
+# so the app has to be built with the system toolchain (Xcode / MSVC).
+[feature.installer.dependencies]
+pnpm = ">=12.4,<13"
+python = ">=3.15,<3.16"
+rust = ">=1.100,<1.101"
+
+[feature.installer.tasks]
+build-installer = { cmd = "python scripts/build_installer.py", description = "Build the installer of Pixi GUI (DMG on macOS, NSIS on Windows)" }
+
+#
 # Feature: Automation
 #
 
@@ -140,4 +157,5 @@ update-pixi = "python scripts/bump_pixi.py update"
 
 [environments]
 default = ["lint", "automation"]
+installer = { features = ["installer"], no-default-feature = true }
 packaging = { features = ["packaging"], no-default-feature = true }

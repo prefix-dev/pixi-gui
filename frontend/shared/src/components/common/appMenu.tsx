@@ -5,8 +5,10 @@ import {
   BoxesIcon,
   EllipsisVerticalIcon,
   InfoIcon,
+  SquareTerminalIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { AboutDialog } from "#components/common/aboutDialog";
 import { Button } from "#components/shadcn/button";
@@ -18,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "#components/shadcn/dropdown-menu";
 
+import { describeCliInstall, getCliStatus, installCli } from "#lib/pixiCli";
 import { platform } from "#lib/platform";
 import { openExternal } from "#lib/utils";
 import { getAppName } from "#lib/version";
@@ -33,10 +36,30 @@ export function AppMenu({
 }: AppMenuProps) {
   const [isAboutDialogOpen, setIsAboutDialogOpen] = useState(false);
   const [appName, setAppName] = useState<string>("");
+  const [canInstallCli, setCanInstallCli] = useState(false);
 
   useEffect(() => {
     getAppName().then(setAppName);
   }, []);
+
+  // Only installer builds bundle a pixi which can be installed as command line tool
+  useEffect(() => {
+    getCliStatus()
+      .then((status) => setCanInstallCli(status.bundled && !status.installed))
+      .catch((error) => console.error("Failed to get pixi CLI status:", error));
+  }, []);
+
+  const handleInstallCli = async () => {
+    try {
+      const report = await installCli();
+      setCanInstallCli(false);
+      toast.success("pixi command line tool installed", {
+        description: describeCliInstall(report),
+      });
+    } catch (error) {
+      toast.error(`Failed to install the pixi command line tool: ${error}`);
+    }
+  };
 
   const handleNewWindow = async () => {
     try {
@@ -69,6 +92,11 @@ export function AppMenu({
         {showNewWindow && (
           <DropdownMenuItem onClick={handleNewWindow}>
             <AppWindowIcon /> New Window
+          </DropdownMenuItem>
+        )}
+        {canInstallCli && (
+          <DropdownMenuItem onClick={handleInstallCli}>
+            <SquareTerminalIcon /> Install Command Line Tool
           </DropdownMenuItem>
         )}
         <DropdownMenuItem onClick={handleDocumentation}>

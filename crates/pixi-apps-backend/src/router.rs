@@ -12,6 +12,7 @@ use crate::pixi;
 use crate::pixi::default;
 use crate::pixi::global;
 use crate::pixi::workspace;
+use crate::pixi_cli;
 use crate::pty;
 use crate::session::Session;
 use crate::settings;
@@ -100,6 +101,8 @@ pub async fn dispatch(session: Session, cmd: &str, args: Value) -> Result<Value,
             pixi::app_name,
             pixi::app_description,
             pixi::app_version,
+            pixi_cli::pixi_cli_status,
+            pixi_cli::pixi_cli_install,
             pty::pty_write,
             pty::pty_create,
             pty::pty_resize,

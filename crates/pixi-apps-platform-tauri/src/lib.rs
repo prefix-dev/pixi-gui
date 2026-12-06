@@ -27,6 +27,9 @@ struct Cli {
     /// Disables automatic app relaunch (detaches from terminal)
     #[arg(long)]
     no_relaunch: bool,
+    /// Installs the bundled pixi as command line tool and exits (used by the installer)
+    #[arg(long, hide = true)]
+    install_cli: bool,
 }
 
 pub fn run(config: Config, context: tauri::Context) {
@@ -40,6 +43,19 @@ pub fn run(config: Config, context: tauri::Context) {
     }
 
     let cli: Cli = config.app.parse();
+
+    // Requested by the installer: do the work and exit, without ever showing a window
+    if cli.install_cli {
+        match pixi_apps_backend::pixi_cli::install_cli() {
+            Ok(report) => println!("pixi is available at {}", report.path),
+            Err(err) => {
+                eprintln!("{err:?}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+
     let path = cli
         .path
         .absolute(None)

@@ -8,12 +8,49 @@ import { ConnectionBanner } from "shared/components/common/connectionBanner";
 import { showConfirm } from "shared/components/common/genericDialog";
 import { answerConfirm } from "shared/lib/confirm";
 import { subscribe } from "shared/lib/event";
+import {
+  describeCliInstall,
+  dismissCliPrompt,
+  getCliStatus,
+  installCli,
+  isCliPromptDismissed,
+} from "shared/lib/pixiCli";
 import "shared/styles/fonts.css";
 import "shared/styles/globals.css";
 
 export const Route = createRootRoute({
   component: RootComponent,
 });
+
+// Effects run twice in development (StrictMode), the user should only be asked once
+let cliPromptStarted = false;
+
+/** Offers to install the bundled pixi as command line tool, once. */
+async function offerCliInstall() {
+  if (cliPromptStarted) return;
+  cliPromptStarted = true;
+
+  const status = await getCliStatus();
+  if (!status.prompt || (await isCliPromptDismissed())) return;
+
+  const install = await showConfirm(
+    "Install the pixi command line tool?",
+    "Pixi GUI comes with its own copy of pixi. Install it to use the pixi command in your terminal as well. You can also do this later from the menu.",
+    "Install",
+    "Not Now",
+  );
+  await dismissCliPrompt();
+  if (!install) return;
+
+  try {
+    const report = await installCli();
+    toast.success("pixi command line tool installed", {
+      description: describeCliInstall(report),
+    });
+  } catch (error) {
+    toast.error(`Failed to install the pixi command line tool: ${error}`);
+  }
+}
 
 function RootComponent() {
   // Listen for notifications
@@ -55,6 +92,13 @@ function RootComponent() {
     return () => {
       unsubscribeConfirm();
     };
+  }, []);
+
+  // The DMG cannot ask during the installation, so the app does on its first start
+  useEffect(() => {
+    offerCliInstall().catch((error) =>
+      console.error("Failed to offer the pixi CLI installation:", error),
+    );
   }, []);
 
   // Listen for editors that failed to start

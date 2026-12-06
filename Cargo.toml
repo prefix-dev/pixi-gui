@@ -63,6 +63,7 @@ tracing-subscriber = "0.3"
 uuid = { version = "1.18", features = ["v4"] }
 which = "8.0.0"
 windows-sys = "0.61"
+winreg = "0.56"
 
 [patch.crates-io]
 # Redirect crates.io's `reqwest-middleware` to pixi's shim that re-exports

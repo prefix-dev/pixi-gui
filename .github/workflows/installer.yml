@@ -1,0 +1,139 @@
+name: Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    paths:
+      - .github/workflows/installer.yml
+      - crates/pixi-apps-backend/src/pixi_cli.rs
+      - crates/pixi-gui/installer/**
+      - crates/pixi-gui/tauri.conf.json
+      - scripts/build_installer.py
+      - scripts/fetch_pixi.py
+      - scripts/sign_windows.ps1
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Like in the CI workflow, Intel Macs are only built outside of pull requests
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["windows-latest", "macos-latest"]') || fromJSON('["windows-latest", "macos-latest", "macos-26-intel"]') }}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      # Signing on Windows authenticates via OIDC
+      id-token: write
+    env:
+      # Pull requests are never signed. Everything else is, as soon as the secrets are available.
+      SIGN_MACOS: ${{ github.event_name != 'pull_request' && secrets.CODESIGN_CERTIFICATE != '' }}
+      SIGN_WINDOWS: ${{ github.event_name != 'pull_request' && secrets.AZURE_CLIENT_ID != '' }}
+    steps:
+      - name: Enable windows longpaths
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # Required to fix "path too long" issues
+      - name: Use a short cargo home
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p /c/cargo-home
+          echo 'CARGO_HOME=C:\cargo-home' >> "$GITHUB_ENV"
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          environments: installer
+          cache-write: ${{ github.ref == 'refs/heads/main' }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: ${{ matrix.os }}-${{ hashFiles('pixi.lock', 'Cargo.lock', 'Cargo.toml', 'crates/*/Cargo.toml') }}
+          # Rust comes from pixi, not from the CI runner
+          add-rust-environment-hash-key: false
+          # Bundling and signing happen after the (long) compilation, keep its result if they fail
+          cache-on-failure: true
+          # Pull requests only run this workflow when they touch the installer
+          save-if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'pull_request' }}
+
+      - name: Build app
+        run: pixi run --environment=installer build-installer --stage build
+
+      # The login is short-lived, so it happens after the (long) compilation
+      - name: Azure login (OIDC)
+        if: runner.os == 'Windows' && env.SIGN_WINDOWS == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Install signing module
+        if: runner.os == 'Windows' && env.SIGN_WINDOWS == 'true'
+        shell: pwsh
+        run: Install-Module -Name ArtifactSigning -RequiredVersion 0.1.8 -Force -Repository PSGallery
+
+      - name: Bundle installer
+        run: pixi run --environment=installer build-installer --stage bundle
+        env:
+          # macOS codesigning / notarization
+          CODESIGN_CERTIFICATE: ${{ env.SIGN_MACOS == 'true' && secrets.CODESIGN_CERTIFICATE || '' }}
+          CODESIGN_CERTIFICATE_PASSWORD: ${{ secrets.CODESIGN_CERTIFICATE_PASSWORD }}
+          CODESIGN_IDENTITY: ${{ secrets.CODESIGN_IDENTITY || vars.CODESIGN_IDENTITY }}
+          APPLEID_USERNAME: ${{ secrets.APPLEID_USERNAME }}
+          APPLEID_PASSWORD: ${{ secrets.APPLEID_PASSWORD }}
+          APPLEID_TEAMID: ${{ secrets.APPLEID_TEAMID || vars.APPLEID_TEAMID }}
+          # Windows Azure Artifact Signing
+          AZURE_SIGNING_ENDPOINT: ${{ env.SIGN_WINDOWS == 'true' && vars.AZURE_SIGNING_ENDPOINT || '' }}
+          AZURE_SIGNING_ACCOUNT_NAME: ${{ vars.AZURE_SIGNING_ACCOUNT_NAME }}
+          AZURE_CERTIFICATE_PROFILE_NAME: ${{ vars.AZURE_CERTIFICATE_PROFILE_NAME }}
+
+      - name: Upload installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: installer-${{ matrix.os }}
+          path: output/installer/
+          if-no-files-found: error
+
+  release:
+    name: Draft release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: installer-*
+          path: installers
+          merge-multiple: true
+
+      # The release stays a draft, publishing it is a manual step
+      - name: Upload installers to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" installers/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" installers/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes
+          fi
