@@ -30,6 +30,10 @@ pub struct Cli {
     /// Disables automatic app relaunch (detaches from terminal)
     #[arg(long)]
     pub no_relaunch: bool,
+
+    /// Installs the bundled pixi as command line tool and exits (used by the installer)
+    #[arg(long, hide = true)]
+    pub install_cli: bool,
 }
 
 impl Cli {
@@ -119,6 +123,8 @@ pub fn run(workspace_path: Option<String>) {
             pixi::workspace::search::search_wildcard,
             pixi::workspace::search::search_exact,
             pixi::pixi_version,
+            pixi::cli::pixi_cli_status,
+            pixi::cli::install_pixi_cli,
             pixi::app_version,
             pty::pty_write,
             pty::pty_create,

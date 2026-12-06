@@ -1,0 +1,3 @@
+[default.extend-identifiers]
+# NSIS instruction, used in src-tauri/installer/hooks.nsh
+StrCpy = "StrCpy"

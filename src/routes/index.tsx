@@ -6,9 +6,15 @@ import { useEffect, useState } from "react";
 import { AppMenu } from "@/components/common/appMenu";
 import { PreferencesGroup } from "@/components/common/preferencesGroup";
 import { Row } from "@/components/common/row";
+import { InstallCliDialog } from "@/components/pixi/installCliDialog";
 import { NewWorkspaceDialog } from "@/components/pixi/newWorkspaceDialog";
 import { Button } from "@/components/shadcn/button";
 
+import {
+  dismissCliPrompt,
+  getCliStatus,
+  isCliPromptDismissed,
+} from "@/lib/pixi/cli";
 import { type Workspace, getWorkspace } from "@/lib/pixi/workspace/workspace";
 import {
   type RecentWorkspaceEntry,
@@ -28,6 +34,7 @@ function AppComponent() {
   const [recentWorkspaces, setRecentWorkspaces] = useState<Workspace[]>([]);
   const [isNewWorkspaceDialogOpen, setIsNewWorkspaceDialogOpen] =
     useState(false);
+  const [isInstallCliDialogOpen, setIsInstallCliDialogOpen] = useState(false);
 
   const handleOpenWorkspace = async () => {
     try {
@@ -50,6 +57,25 @@ function AppComponent() {
     setRecentManifests((entries) =>
       entries.filter((entry) => entry.manifest !== manifest),
     );
+  };
+
+  // Offer to install the bundled pixi as command line tool, once
+  useEffect(() => {
+    const load = async () => {
+      const status = await getCliStatus();
+      if (status.prompt && !(await isCliPromptDismissed())) {
+        setIsInstallCliDialogOpen(true);
+      }
+    };
+
+    load().catch((error) =>
+      console.error("Failed to get pixi CLI status:", error),
+    );
+  }, []);
+
+  const handleInstallCliDialogClose = async () => {
+    setIsInstallCliDialogOpen(false);
+    await dismissCliPrompt();
   };
 
   // Retrieve recent workspace manifests
@@ -115,6 +141,12 @@ function AppComponent() {
           onSuccess={(path) =>
             router.navigate({ to: "/workspace/$path", params: { path } })
           }
+        />
+      )}
+      {isInstallCliDialogOpen && (
+        <InstallCliDialog
+          open={true}
+          onOpenChange={(open) => !open && handleInstallCliDialogClose()}
         />
       )}
       <PreferencesGroup placeholder="No recent workspaces">

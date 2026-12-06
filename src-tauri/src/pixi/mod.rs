@@ -1,6 +1,7 @@
 use tauri::Runtime;
 use tauri::Window;
 
+pub mod cli;
 pub mod workspace;
 
 #[tauri::command]

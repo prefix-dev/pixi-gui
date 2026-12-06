@@ -85,3 +85,6 @@ next-env.d.ts
 *.njsproj
 *.sln
 *.sw?
+
+# Python
+__pycache__

@@ -19,6 +19,19 @@ fn main() {
     }
 
     let cli = Cli::parse();
+
+    // Requested by the installer: do the work and exit, without ever showing a window.
+    if cli.install_cli {
+        match pixi_gui_lib::pixi::cli::install_cli() {
+            Ok(report) => println!("pixi is available at {}", report.path),
+            Err(err) => {
+                eprintln!("{err:?}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+
     let workspace = cli
         .absolute_workspace_path(None)
         .map(|p| p.to_string_lossy().to_string());
