@@ -20,6 +20,8 @@ import "shared/styles/globals.css";
 
 import { HeaderBar } from "@/components/headerBar";
 
+import { refreshUpdates } from "@/lib/environments";
+
 export interface RootLoaderData {
   environments: GlobalEnvironment[];
   defaultChannels: string[];
@@ -45,6 +47,9 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const router = useRouter();
+
+  // Check for updates once at startup, afterwards only on request
+  useEffect(refreshUpdates, []);
 
   // Auto refresh when the global manifest changes
   useEffect(() => {

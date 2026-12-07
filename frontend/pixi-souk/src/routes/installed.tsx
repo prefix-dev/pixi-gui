@@ -6,24 +6,22 @@ import { PreferencesGroup } from "shared/components/common/preferencesGroup";
 import { Row } from "shared/components/common/row";
 import type { GlobalEnvironment } from "shared/lib/pixi/global/list";
 
-import { InstallButton } from "@/components/installButton";
+import { UninstallButton } from "@/components/actionButton";
 
-export const Route = createFileRoute("/")({
-  component: AppComponent,
+import { environmentPackage } from "@/lib/environments";
+
+export const Route = createFileRoute("/installed")({
+  component: InstalledComponent,
 });
 
-function AppComponent() {
+function InstalledComponent() {
   const navigate = Route.useNavigate();
   const { environments, defaultChannels } =
     getRouteApi("__root__").useLoaderData();
 
   const packageLink = (environment: GlobalEnvironment) => {
-    const [pkg, ...rest] = environment.dependencies;
-    const channel = environment.channels[0]?.channel ?? defaultChannels[0];
-    if (!pkg || rest.length > 0 || !channel) return undefined;
-
-    return () =>
-      navigate({ to: "/package", search: { name: pkg.name, channel } });
+    const pkg = environmentPackage(environment, defaultChannels);
+    return pkg && (() => navigate({ to: "/package", search: pkg }));
   };
 
   return (
@@ -51,7 +49,7 @@ function AppComponent() {
                       .join(", ")
               }
               onClick={packageLink(environment)}
-              suffix={<InstallButton environment={environment} />}
+              suffix={<UninstallButton environment={environment} />}
             />
           ))}
         </PreferencesGroup>

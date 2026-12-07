@@ -34,7 +34,7 @@ import {
 import { openShortcut } from "shared/lib/pixi/global/global";
 import { channelLabel, openExternal } from "shared/lib/utils";
 
-import { InstallButton } from "@/components/installButton";
+import { PackageButton, UpdateButton } from "@/components/actionButton";
 
 import { findEnvironment } from "@/lib/environments";
 
@@ -138,7 +138,10 @@ function PackageComponent() {
                     Open
                   </Button>
                 )}
-                <InstallButton pkg={pkg} labeled />
+                {environment && (
+                  <UpdateButton environment={environment} labeled />
+                )}
+                <PackageButton pkg={pkg} labeled />
               </div>
             )
           }
