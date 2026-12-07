@@ -1,4 +1,5 @@
 import { getRouteApi } from "@tanstack/react-router";
+import { sortBy } from "es-toolkit";
 import { SearchIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -105,23 +106,20 @@ export function Environments() {
           icon={<SearchIcon />}
         />
       </div>
-      {Object.entries(tasks)
-        .sort(([a], [b]) => {
-          // Ensure that the default environment is always the first one
-          if (a === "default" && b !== "default") return -1;
-          if (b === "default" && a !== "default") return 1;
-          return a.localeCompare(b);
-        })
-        .map(([environmentName, envTasks]) => {
-          return (
-            <Environment
-              key={environmentName}
-              name={environmentName}
-              tasks={envTasks}
-              filter={localSearch}
-            />
-          );
-        })}
+      {sortBy(Object.entries(tasks), [
+        // Ensure that the default environment is always the first one
+        ([name]) => name !== "default",
+        ([name]) => name,
+      ]).map(([environmentName, envTasks]) => {
+        return (
+          <Environment
+            key={environmentName}
+            name={environmentName}
+            tasks={envTasks}
+            filter={localSearch}
+          />
+        );
+      })}
       {!hasAnyResults && (
         <Empty>
           <EmptyHeader>
