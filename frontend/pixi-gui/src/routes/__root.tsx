@@ -31,7 +31,8 @@ async function offerCliInstall() {
   cliPromptStarted = true;
 
   const status = await getCliStatus();
-  if (!status.prompt || (await isCliPromptDismissed())) return;
+  if (!status.bundled || status.installed) return;
+  if (await isCliPromptDismissed()) return;
 
   const install = await showConfirm(
     "Install the pixi command line tool?",
@@ -94,7 +95,7 @@ function RootComponent() {
     };
   }, []);
 
-  // The DMG cannot ask during the installation, so the app does on its first start
+  // The installers don't ask for the pixi command line tool, the app does on its first start
   useEffect(() => {
     offerCliInstall().catch((error) =>
       console.error("Failed to offer the pixi CLI installation:", error),

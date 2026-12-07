@@ -79,7 +79,7 @@ pixi run --environment installer build-installer
 
 Builds a standalone installer of Pixi GUI into `output/installer`: a DMG on macOS, a setup executable (NSIS) on Windows.
 The installers also bundle a pixi executable, which Pixi GUI can install as command line tool (`~/.pixi/bin`).
-The Windows installer asks for it during the installation, on macOS the app offers it on its first start.
+The app offers this on its first start, and later on in its menu.
 
 The installers are built by the [`Installer` workflow](.github/workflows/installer.yml), and get attached to a draft release when a `v*` tag is pushed.
 Without the signing secrets the installers are built unsigned, see `scripts/build_installer.py` for the details.

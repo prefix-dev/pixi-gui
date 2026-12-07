@@ -6,8 +6,6 @@ export interface CliStatus {
   bundled: boolean;
   /** Path of an already installed pixi, if any. */
   installed: string | null;
-  /** The app should offer the installation on its own (the installer could not ask). */
-  prompt: boolean;
 }
 
 export type PathUpdate =

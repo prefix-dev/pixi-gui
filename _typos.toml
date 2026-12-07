@@ -1,3 +1,0 @@
-[default.extend-identifiers]
-# NSIS instruction, used in crates/pixi-gui/installer/hooks.nsh
-StrCpy = "StrCpy"

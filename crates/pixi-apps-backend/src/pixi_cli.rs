@@ -4,6 +4,9 @@
 //! The apps themselves don't need it, they use `pixi_api`. It only exists so users are able to
 //! get the `pixi` command without a separate installation: it gets copied to `~/.pixi/bin`,
 //! and that directory is put on the user's `PATH`.
+//!
+//! The installers don't ask for it. The app offers it on its first start and in its menu,
+//! which works the same way on every platform.
 
 use std::path::{Path, PathBuf};
 
@@ -95,20 +98,12 @@ pub struct CliStatus {
     pub bundled: bool,
     /// Path of an already installed pixi, if any.
     pub installed: Option<String>,
-    /// The app should offer the installation on its own (the installer was not able to ask).
-    pub prompt: bool,
 }
 
 pub fn cli_status() -> CliStatus {
-    let bundled = bundled_pixi().is_some();
-    let installed = installed_pixi();
-
     CliStatus {
-        bundled,
-        // A DMG cannot run any code during installation, so the app has to ask on first start.
-        // The Windows installer asks on its own.
-        prompt: cfg!(target_os = "macos") && bundled && installed.is_none(),
-        installed: installed.map(|path| path.to_string_lossy().into_owned()),
+        bundled: bundled_pixi().is_some(),
+        installed: installed_pixi().map(|path| path.to_string_lossy().into_owned()),
     }
 }
 
