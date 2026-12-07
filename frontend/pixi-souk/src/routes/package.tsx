@@ -11,6 +11,7 @@ import {
   LinkIcon,
   type LucideIcon,
   PackageIcon,
+  PlayIcon,
   ScaleIcon,
   TagIcon,
   TerminalIcon,
@@ -19,15 +20,18 @@ import {
 import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { toast } from "sonner";
 
 import { Header } from "shared/components/common/header";
 import { PreferencesGroup } from "shared/components/common/preferencesGroup";
 import { Row } from "shared/components/common/row";
+import { Button } from "shared/components/shadcn/button";
 import {
   type PackageLink,
   type PackageMetadata,
   packageMetadata,
 } from "shared/lib/pixi/default/package";
+import { openShortcut } from "shared/lib/pixi/global/global";
 import { channelLabel, openExternal } from "shared/lib/utils";
 
 import { InstallButton } from "@/components/installButton";
@@ -119,7 +123,25 @@ function PackageComponent() {
           title={name}
           subtitle={pkg?.summary ?? undefined}
           icon={<PackageIcon />}
-          suffix={pkg && <InstallButton pkg={pkg} labeled />}
+          suffix={
+            pkg && (
+              <div className="flex gap-pfx-s">
+                {environment && environment.shortcuts.length > 0 && (
+                  <Button
+                    onClick={() => {
+                      openShortcut(environment.name).catch((error: unknown) => {
+                        toast.error(`Failed to open ${name}: ${error}`);
+                      });
+                    }}
+                  >
+                    <PlayIcon />
+                    Open
+                  </Button>
+                )}
+                <InstallButton pkg={pkg} labeled />
+              </div>
+            )
+          }
         />
 
         {!pkg && (
