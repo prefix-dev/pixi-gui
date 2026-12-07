@@ -7,7 +7,6 @@ import {
   DatabaseIcon,
   FlaskConicalIcon,
   PackageIcon,
-  SearchIcon,
   SparklesIcon,
   TagIcon,
   TerminalIcon,
@@ -172,11 +171,11 @@ function ExploreComponent() {
             className="mx-auto max-w-xl"
             placeholder="Search for packages…"
             value={q}
-            onChange={(event) => setQuery(event.target.value)}
+            onValueChange={setQuery}
             onKeyDown={(event) => {
               if (event.key === "Escape") setQuery("");
             }}
-            icon={<SearchIcon />}
+            variant="search"
           />
         </div>
         {query &&

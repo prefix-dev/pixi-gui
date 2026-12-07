@@ -1,6 +1,5 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { sortBy } from "es-toolkit";
-import { SearchIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import paxtonEmptyState from "shared/assets/paxton_empty_state.png";
@@ -97,13 +96,13 @@ export function Environments() {
       <div className="mt-pfx-m">
         <Input
           value={localSearch}
-          onChange={(event) => setLocalSearch(event.target.value)}
+          onValueChange={setLocalSearch}
           placeholder="Search tasks…"
           autoComplete="off"
           spellCheck={false}
           autoCorrect="off"
           autoFocus={true}
-          icon={<SearchIcon />}
+          variant="search"
         />
       </div>
       {sortBy(Object.entries(tasks), [

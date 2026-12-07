@@ -8,7 +8,6 @@ import {
   CpuIcon,
   MaximizeIcon,
   MinimizeIcon,
-  SearchIcon,
 } from "lucide-react";
 import prettyBytes from "pretty-bytes";
 import { useEffect, useState } from "react";
@@ -317,12 +316,12 @@ export function Inspect() {
               {/* Search */}
               <Input
                 value={localSearch}
-                onChange={(event) => setLocalSearch(event.target.value)}
+                onValueChange={setLocalSearch}
                 placeholder="Search…"
                 autoComplete="off"
                 spellCheck={false}
                 autoCorrect="off"
-                icon={<SearchIcon />}
+                variant="search"
                 size="sm"
                 className="w-48"
               />
