@@ -1206,7 +1206,7 @@ dependencies = [
 [[package]]
 name = "barrier_cell"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "parking_lot 0.13.0",
  "thiserror 2.0.21",
@@ -2952,7 +2952,7 @@ dependencies = [
 [[package]]
 name = "fancy_display"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "console",
 ]
@@ -6728,7 +6728,7 @@ dependencies = [
 [[package]]
 name = "pixi_api"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "console",
  "deno_task_shell",
@@ -6784,7 +6784,7 @@ dependencies = [
 [[package]]
 name = "pixi_auth"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "pixi_config",
  "rattler_networking",
@@ -6794,7 +6794,7 @@ dependencies = [
 [[package]]
 name = "pixi_build_discovery"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "dunce",
  "itertools 0.15.0",
@@ -6817,7 +6817,7 @@ dependencies = [
 [[package]]
 name = "pixi_build_frontend"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "fs-err",
  "futures",
@@ -6838,7 +6838,7 @@ dependencies = [
 [[package]]
 name = "pixi_build_type_conversions"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "itertools 0.15.0",
  "ordermap",
@@ -6852,7 +6852,7 @@ dependencies = [
 [[package]]
 name = "pixi_build_types"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "hex",
  "ordermap",
@@ -6869,7 +6869,7 @@ dependencies = [
 [[package]]
 name = "pixi_command_dispatcher"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "async-fd-lock",
  "base64 0.23.1",
@@ -6934,7 +6934,7 @@ dependencies = [
 [[package]]
 name = "pixi_compute_cache_dirs"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "pixi_compute_engine",
  "pixi_compute_env_vars",
@@ -6944,7 +6944,7 @@ dependencies = [
 [[package]]
 name = "pixi_compute_engine"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "cmp_any",
  "futures",
@@ -6956,7 +6956,7 @@ dependencies = [
 [[package]]
 name = "pixi_compute_env_vars"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "pixi_compute_engine",
 ]
@@ -6964,7 +6964,7 @@ dependencies = [
 [[package]]
 name = "pixi_compute_network"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "pixi_compute_engine",
  "rattler_networking",
@@ -6973,7 +6973,7 @@ dependencies = [
 [[package]]
 name = "pixi_compute_reporters"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "dashmap",
  "futures",
@@ -6985,7 +6985,7 @@ dependencies = [
 [[package]]
 name = "pixi_compute_sources"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "derive_more",
  "dirs 7.0.0",
@@ -7011,7 +7011,7 @@ dependencies = [
 [[package]]
 name = "pixi_config"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "clap",
  "console",
@@ -7042,7 +7042,7 @@ dependencies = [
 [[package]]
 name = "pixi_consts"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "console",
  "rattler_cache",
@@ -7053,7 +7053,7 @@ dependencies = [
 [[package]]
 name = "pixi_core"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "async-once-cell",
  "async-trait",
@@ -7163,7 +7163,7 @@ dependencies = [
 [[package]]
 name = "pixi_diff"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "ahash",
  "console",
@@ -7180,7 +7180,7 @@ dependencies = [
 [[package]]
 name = "pixi_git"
 version = "0.0.1"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "astral-reqwest-middleware",
  "dashmap",
@@ -7202,7 +7202,7 @@ dependencies = [
 [[package]]
 name = "pixi_glob"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "dashmap",
  "fs-err",
@@ -7220,7 +7220,7 @@ dependencies = [
 [[package]]
 name = "pixi_global"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "ahash",
  "chrono",
@@ -7280,7 +7280,7 @@ dependencies = [
 [[package]]
 name = "pixi_install_pypi"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "ahash",
  "console",
@@ -7346,7 +7346,7 @@ dependencies = [
 [[package]]
 name = "pixi_manifest"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "archspec",
  "chrono",
@@ -7394,7 +7394,7 @@ dependencies = [
 [[package]]
 name = "pixi_path"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "fs-err",
  "serde",
@@ -7405,7 +7405,7 @@ dependencies = [
 [[package]]
 name = "pixi_progress"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "indicatif",
  "parking_lot 0.13.0",
@@ -7414,7 +7414,7 @@ dependencies = [
 [[package]]
 name = "pixi_pty"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "libc",
  "nix 0.32.0",
@@ -7424,7 +7424,7 @@ dependencies = [
 [[package]]
 name = "pixi_pypi_spec"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "itertools 0.15.0",
  "pep440_rs",
@@ -7444,7 +7444,7 @@ dependencies = [
 [[package]]
 name = "pixi_python_status"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "rattler",
 ]
@@ -7452,7 +7452,7 @@ dependencies = [
 [[package]]
 name = "pixi_record"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "file_url",
  "hex",
@@ -7478,7 +7478,7 @@ dependencies = [
 [[package]]
 name = "pixi_reporters"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "console",
  "fs-err",
@@ -7519,7 +7519,7 @@ dependencies = [
 [[package]]
 name = "pixi_spec"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "chrono",
  "dirs 7.0.0",
@@ -7553,7 +7553,7 @@ dependencies = [
 [[package]]
 name = "pixi_spec_containers"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "itertools 0.15.0",
  "ordermap",
@@ -7565,7 +7565,7 @@ dependencies = [
 [[package]]
 name = "pixi_stable_hash"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "ordermap",
  "rattler_conda_types",
@@ -7577,7 +7577,7 @@ dependencies = [
 [[package]]
 name = "pixi_task"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "anyhow",
  "assert_matches",
@@ -7610,7 +7610,7 @@ dependencies = [
 [[package]]
 name = "pixi_toml"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "digest 0.11.3",
  "hex",
@@ -7625,7 +7625,7 @@ dependencies = [
 [[package]]
 name = "pixi_toml_edit"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "thiserror 2.0.21",
  "toml_edit 0.25.21+spec-1.1.0",
@@ -7634,7 +7634,7 @@ dependencies = [
 [[package]]
 name = "pixi_url"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "astral-reqwest-middleware",
  "bzip2",
@@ -7665,7 +7665,7 @@ dependencies = [
 [[package]]
 name = "pixi_utils"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "astral-reqwest-middleware",
  "astral-reqwest-retry",
@@ -7705,7 +7705,7 @@ dependencies = [
 [[package]]
 name = "pixi_uv_context"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "fs-err",
  "miette 7.6.0",
@@ -7730,7 +7730,7 @@ dependencies = [
 [[package]]
 name = "pixi_uv_conversions"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "chrono",
  "dunce",
@@ -7767,7 +7767,7 @@ dependencies = [
 [[package]]
 name = "pixi_variant"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "pixi_build_types",
  "rattler_lock",
@@ -8136,7 +8136,7 @@ dependencies = [
 [[package]]
 name = "pypi_mapping"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "astral-reqwest-middleware",
  "astral-reqwest-retry",
@@ -8167,7 +8167,7 @@ dependencies = [
 [[package]]
 name = "pypi_modifiers"
 version = "0.1.0"
-source = "git+https://github.com/haecker-felix/pixi.git?branch=pixi_api_global_upgrade#8bb301b18e7a95128d485d576577d86075a65561"
+source = "git+https://github.com/prefix-dev/pixi.git#4ed38fd7233f8557b3d1af061657ea6ed35aba5a"
 dependencies = [
  "miette 7.6.0",
  "pixi_manifest",
