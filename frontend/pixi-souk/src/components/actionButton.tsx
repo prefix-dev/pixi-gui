@@ -44,7 +44,8 @@ type BaseProps = {
   busy: boolean;
   /** Shows progress, as this button's action is running */
   running: boolean;
-  destructive?: boolean;
+  /** Shows the labeled button less prominently than a primary action */
+  secondary?: boolean;
   /** Shows the label next to the icon */
   labeled?: boolean;
   onClick: () => void;
@@ -54,7 +55,7 @@ function ActionButtonBase(props: BaseProps) {
   const icon = props.running ? <Spinner /> : props.icon;
   return props.labeled ? (
     <Button
-      variant={props.destructive ? "secondary" : "default"}
+      variant={props.secondary ? "secondary" : "default"}
       disabled={props.busy}
       onClick={props.onClick}
     >
@@ -219,7 +220,7 @@ export function UninstallButton({
       runningTitle="Uninstalling…"
       busy={busyAction !== undefined}
       running={busyAction === "uninstall"}
-      destructive
+      secondary
       labeled={labeled}
       onClick={() => void uninstall()}
     />
@@ -290,6 +291,7 @@ export function UpdateButton({
       icon={<CircleArrowUpIcon />}
       label="Update"
       runningTitle="Updating…"
+      secondary
       busy={busyAction !== undefined}
       running={busyAction === "update"}
       labeled={labeled}
