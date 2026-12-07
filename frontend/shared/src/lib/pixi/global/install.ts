@@ -12,7 +12,7 @@ export interface InstallOptions {
 
 export async function installEnvironment(
   envName: string,
-  specs: MatchSpec[],
+  specs: Record<string, MatchSpec>,
   options: InstallOptions,
 ): Promise<void> {
   await invoke("global/install_environment", { envName, specs, options });

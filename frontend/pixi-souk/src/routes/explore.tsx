@@ -52,28 +52,27 @@ const headerIcons = [
   {
     icon: PackageIcon,
     className:
-      "top-2 right-[calc(50%+20rem)] size-8 -rotate-12 text-pfx-secondary opacity-45",
+      "top-2 right-[calc(50%+20rem)] size-8 -rotate-12 text-pfx-secondary",
   },
   {
     icon: SparklesIcon,
-    className:
-      "top-3 left-[calc(50%+13rem)] size-4 text-pfx-secondary opacity-50",
+    className: "top-3 left-[calc(50%+13rem)] size-4 text-pfx-secondary",
   },
   {
     icon: CpuIcon,
     className:
-      "top-10 left-[calc(50%+15rem)] size-6 -rotate-12 text-pfxgsl-500 opacity-45",
+      "top-10 left-[calc(50%+15rem)] size-6 -rotate-12 text-pfxgsl-500",
   },
   {
     icon: DatabaseIcon,
     className:
-      "top-2 left-[calc(50%+20rem)] size-8 rotate-12 text-pfx-secondary opacity-45",
+      "top-2 left-[calc(50%+20rem)] size-8 rotate-12 text-pfx-secondary",
   },
   // Beside the suggestions
   {
     icon: FlaskConicalIcon,
     className:
-      "top-44 right-[calc(50%+19rem)] size-7 rotate-12 text-pfxgsl-500 opacity-45",
+      "top-44 right-[calc(50%+19rem)] size-7 rotate-12 text-pfxgsl-500",
   },
   {
     icon: CodeIcon,
@@ -142,8 +141,8 @@ function ExploreComponent() {
         <div
           aria-hidden
           className={cn(
-            "pointer-events-none transition-opacity duration-200 ease-out motion-reduce:transition-none",
-            query && "opacity-0",
+            "pointer-events-none transition-opacity duration-200 motion-reduce:transition-none",
+            query ? "opacity-0" : "opacity-45",
           )}
         >
           {headerIcons.map(({ icon: Icon, className }) => (
@@ -157,7 +156,7 @@ function ExploreComponent() {
         <div
           aria-hidden={!!query}
           className={cn(
-            "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+            "grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none",
             query ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]",
           )}
         >
@@ -167,10 +166,10 @@ function ExploreComponent() {
             </h2>
           </div>
         </div>
-        <div className="sticky top-0 z-10 flex justify-center py-pfx-m before:absolute before:inset-y-0 before:right-[calc(-50vw+50%)] before:left-[calc(-50vw+50%)] before:-z-10 before:bg-pfxgsl-50 dark:before:bg-pfxgsd-800">
+        <div className="sticky top-0 z-10 py-pfx-m before:absolute before:inset-x-[calc(50%-50vw)] before:inset-y-0 before:bg-pfxgsl-50 dark:before:bg-pfxgsd-800">
           <Input
             autoFocus
-            className="w-full max-w-xl"
+            className="mx-auto max-w-xl"
             placeholder="Search for packages…"
             value={q}
             onChange={(event) => setQuery(event.target.value)}

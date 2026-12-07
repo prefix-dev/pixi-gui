@@ -140,7 +140,7 @@ export function InstallButton({
       // The package's channel stays first, as it identifies the environment's origin.
       await installEnvironment(
         pkg.name,
-        [{ name: pkg.name, channel: pkg.channel }],
+        { [pkg.name]: { channel: pkg.channel } },
         {
           channels: [
             pkg.channel,
