@@ -60,7 +60,7 @@ function UpdatesComponent() {
       <div className="mx-auto flex min-h-full max-w-5xl flex-col px-pfx-l pb-pfx-l">
         <div
           className={cn(
-            "flex flex-col items-center gap-pfx-m py-pfx-l",
+            "flex flex-col items-center gap-pfx-m pt-pfx-ml pb-pfx-l",
             !outdated.length && "flex-1 justify-center",
           )}
         >
@@ -70,7 +70,7 @@ function UpdatesComponent() {
           {!outdated.length && !error && checked && (
             <CircleCheckIcon className="size-16" />
           )}
-          <h2 className="font-display text-3xl">{title}</h2>
+          <h2 className="pb-pfx-s font-display text-3xl">{title}</h2>
           {error && <p className="text-muted-foreground">{error}</p>}
           <div className="flex gap-pfx-s">
             <UpdateAllButton labeled />

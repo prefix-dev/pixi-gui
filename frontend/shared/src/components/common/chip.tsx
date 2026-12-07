@@ -9,6 +9,7 @@ interface ChipProps {
   prefix?: ReactNode;
   suffix?: ReactNode;
   onClick?: () => void;
+  size?: "default" | "sm";
   className?: string;
   style?: CSSProperties;
 }
@@ -20,6 +21,7 @@ export function Chip({
   prefix,
   suffix,
   onClick,
+  size = "default",
   className,
   style,
 }: ChipProps) {
@@ -40,9 +42,10 @@ export function Chip({
         onClick={onClick}
         disabled={!onClick}
         className={cn(
-          "flex min-h-11 min-w-0 items-center gap-2.5 text-left focus:outline-none",
-          prefix ? "pl-3.5" : "pl-pfx-m",
-          !suffix && "pr-pfx-m",
+          "flex min-w-0 items-center gap-2.5 text-left focus:outline-none",
+          size === "sm" ? "min-h-8" : "min-h-11",
+          prefix ? "pl-3.5" : size === "sm" ? "pl-pfx-sm" : "pl-pfx-m",
+          !suffix && (size === "sm" ? "pr-pfx-sm" : "pr-pfx-m"),
         )}
       >
         {prefix && (
