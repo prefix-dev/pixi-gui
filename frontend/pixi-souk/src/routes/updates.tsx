@@ -54,6 +54,7 @@ function UpdatesComponent() {
           {!outdated.length && <CircleCheckIcon className="size-16" />}
           <h2 className="font-display text-3xl">{title}</h2>
           <div className="flex gap-pfx-s">
+            <UpdateAllButton labeled />
             <Button
               variant="secondary"
               disabled={checking}
@@ -62,7 +63,6 @@ function UpdatesComponent() {
               {checking ? <Spinner /> : <RefreshCwIcon />}
               Check for Updates
             </Button>
-            <UpdateAllButton labeled />
           </div>
         </div>
         {outdated.length > 0 && (

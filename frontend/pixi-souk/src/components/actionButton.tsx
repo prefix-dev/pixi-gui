@@ -326,7 +326,7 @@ export function UpdateAllButton({ labeled }: { labeled?: boolean }) {
   return (
     <ActionButtonBase
       icon={<CircleArrowUpIcon />}
-      label="Update All"
+      label="Install All Updates"
       runningTitle="Updating…"
       busy={!idle.length}
       running={false}
