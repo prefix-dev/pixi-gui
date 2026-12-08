@@ -1,5 +1,10 @@
 import { createFileRoute, getRouteApi } from "@tanstack/react-router";
-import { CircleCheckIcon, RefreshCwIcon, TagIcon } from "lucide-react";
+import {
+  CircleAlertIcon,
+  CircleCheckIcon,
+  RefreshCwIcon,
+  TagIcon,
+} from "lucide-react";
 
 import { CircularIcon } from "shared/components/common/circularIcon";
 import { PreferencesGroup } from "shared/components/common/preferencesGroup";
@@ -16,6 +21,8 @@ import {
   refreshUpdates,
   useCheckingUpdates,
   useUpdates,
+  useUpdatesChecked,
+  useUpdatesError,
 } from "@/lib/environments";
 
 export const Route = createFileRoute("/updates")({
@@ -28,6 +35,8 @@ function UpdatesComponent() {
     getRouteApi("__root__").useLoaderData();
   const updates = useUpdates();
   const checking = useCheckingUpdates();
+  const checked = useUpdatesChecked();
+  const error = useUpdatesError();
 
   const outdated = environments.filter((environment) =>
     updates.has(environment.name),
@@ -35,7 +44,11 @@ function UpdatesComponent() {
 
   const title = outdated.length
     ? `${outdated.length} ${outdated.length === 1 ? "Update" : "Updates"} Available`
-    : "No Updates Available";
+    : error
+      ? "Couldn't Check for Updates"
+      : checked
+        ? "No Updates Available"
+        : "Checking for Updates…";
 
   const packageLink = (environment: GlobalEnvironment) => {
     const pkg = environmentPackage(environment, defaultChannels);
@@ -51,8 +64,14 @@ function UpdatesComponent() {
             !outdated.length && "flex-1 justify-center",
           )}
         >
-          {!outdated.length && <CircleCheckIcon className="size-16" />}
+          {!outdated.length && error && (
+            <CircleAlertIcon className="size-16 text-destructive" />
+          )}
+          {!outdated.length && !error && checked && (
+            <CircleCheckIcon className="size-16" />
+          )}
           <h2 className="font-display text-3xl">{title}</h2>
+          {error && <p className="text-muted-foreground">{error}</p>}
           <div className="flex gap-pfx-s">
             <UpdateAllButton labeled />
             <Button

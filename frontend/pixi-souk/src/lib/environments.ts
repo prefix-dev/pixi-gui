@@ -13,6 +13,8 @@ let updates: ReadonlyMap<string, PackageUpdate[]> = new Map();
 let updatesCheck = 0;
 let changedSinceCheck = new Set<string>();
 let checkingUpdates = false;
+let updatesChecked = false;
+let updatesError: string | undefined;
 const listeners = new Set<() => void>();
 
 /** The key of an environment in `busy` */
@@ -50,6 +52,8 @@ export function refreshUpdates() {
   checkEnvironmentUpdates()
     .then((result) => {
       if (check !== updatesCheck) return;
+      updatesChecked = true;
+      updatesError = undefined;
       updates = new Map(
         result
           .filter(({ name }) => !changedSinceCheck.has(name))
@@ -58,6 +62,8 @@ export function refreshUpdates() {
     })
     .catch((error) => {
       console.error("Failed to check for updates:", error);
+      if (check !== updatesCheck) return;
+      updatesError = String(error);
     })
     .finally(() => {
       if (check !== updatesCheck) return;
@@ -111,6 +117,16 @@ export function useUpdates(): ReadonlyMap<string, PackageUpdate[]> {
 /** Whether a check for updates is running */
 export function useCheckingUpdates(): boolean {
   return useSyncExternalStore(subscribe, () => checkingUpdates);
+}
+
+/** Whether a check for updates succeeded yet */
+export function useUpdatesChecked(): boolean {
+  return useSyncExternalStore(subscribe, () => updatesChecked);
+}
+
+/** The error of the last check for updates, if it failed */
+export function useUpdatesError(): string | undefined {
+  return useSyncExternalStore(subscribe, () => updatesError);
 }
 
 /** The environment providing the package `packageName` from the channel at `channelUrl` */
