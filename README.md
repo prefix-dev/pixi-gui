@@ -1,5 +1,6 @@
 <h2>
-  <a href="https://github.com/prefix-dev/pixi-gui/">
+  <a href="https://github.com/prefix-dev/pixi-apps/">
+    <img alt="banner" src=".github/screenshots//banner.png">
   </a>
 </h2>
 
@@ -17,42 +18,73 @@
 
 </h2>
 
-# Pixi GUI
+# Pixi Apps: Graphical Apps for Pixi
 
-A graphical user interface for [Pixi](https://pixi.sh), the cross-platform package manager built on the conda ecosystem. Developed with love at [prefix.dev](https://prefix.dev).
+Pixi Apps is a set of graphical apps for [Pixi](https://pixi.sh), the cross-platform package manager built on the conda ecosystem:
 
-<img width="1316" height="844" alt="pixi_gui_task_overview" src="https://github.com/user-attachments/assets/d6e8bdc4-93a9-4bc8-a313-a0528038b4e0" />
+- **Pixi GUI** manages your Pixi workspaces: features, environments, dependencies and tasks.
+- **Pixi Souk** discovers, installs and updates tools system-wide with [Pixi Global](https://pixi.sh/latest/global_tools/introduction/).
 
-For more information checkout the Pixi GUI [announcement blog post at prefix.dev](https://prefix.dev/blog/introducing-pixi-gui)!
+All apps run as desktop apps on Windows, macOS and Linux. They also come as web variants that run in your browser. The apps are written in **Rust** and **TypeScript**, built on [Tauri](https://tauri.app) and the same [Pixi API](https://github.com/prefix-dev/pixi/tree/main/crates/pixi_api) that powers the Pixi CLI.
+
+Developed with ❤️ at [prefix.dev](https://prefix.dev).
+
+## Pixi GUI
+
+<img width="1316" alt="Pixi GUI screenshot" src=".github/screenshots/pixi-gui.png" />
+
+Pixi GUI is the graphical companion to a Pixi workspace. Open any folder with a `pixi.toml` to browse its environments and dependencies, and edit them without having to touch the manifest. Run its tasks and watch their output live in a built-in terminal.
+
+Read more in the [Pixi GUI announcement blog post](https://prefix.dev/blog/introducing-pixi-gui).
+
+## Pixi Souk
+
+<img width="1316" alt="Pixi Souk screenshot" src=".github/screenshots/pixi-souk.png" />
+
+Pixi Souk allows you to search for command line tools and desktop applications. Browse packages from conda-forge and other channels on prefix.dev, install and uninstall them with one click and launch installed apps right away.
 
 ## Installation
 
-Pixi GUI is available for Windows, macOS (Intel + Apple Silicon) and Linux. Install from our [pixi-gui prefix.dev channel](https://prefix.dev/channels/pixi-gui/packages/pixi-gui):
+All apps are available for Windows, macOS (Intel and Apple Silicon) and Linux from our [pixi-gui channel on prefix.dev](https://prefix.dev/channels/pixi-gui):
 
 ```shell
-pixi global install pixi-gui --channel https://prefix.dev/pixi-gui
+pixi global install --channel https://prefix.dev/pixi-gui pixi-gui
+pixi global install --channel https://prefix.dev/pixi-gui pixi-souk
 ```
 
-Alternatively you can install Pixi GUI from source:
+### Web apps
+
+Every app also comes as a `-web` package. It contains the same app, served to your browser by a small web server, and needs no graphical desktop on the machine it runs on:
 
 ```shell
-pixi global install --path .
+pixi global install --channel https://prefix.dev/pixi-gui pixi-gui-web
+pixi global install --channel https://prefix.dev/pixi-gui pixi-souk-web
 ```
 
 ## Development
 
 ### Running
 
+Run an app as a desktop app with Tauri:
+
 ```shell
 pixi run tauri pixi-gui
+pixi run tauri pixi-souk
 ```
 
-This will install all frontend dependencies via pnpm and start the Tauri development server.
-
-To use Pixi GUI in the browser instead, run:
+Or in the browser:
 
 ```shell
 pixi run web pixi-gui
+pixi run web pixi-souk
+```
+
+Both install all frontend dependencies with pnpm first.
+
+### Testing
+
+```shell
+pixi run backend-test
 ```
 
 ### Linting
@@ -61,7 +93,13 @@ pixi run web pixi-gui
 pixi run lint
 ```
 
-Runs all linters and formatters for both backend (`clippy`, `rustfmt`) and frontend (`eslint`, `prettier`), plus additional checks like taplo, `ruff`, and `typos`.
+Runs all linters and formatters for both backend (`clippy`, `rustfmt`) and frontend (`eslint`, `prettier`), plus additional checks like `taplo`, `ruff` and `typos`.
+
+To run the fast checks on every commit, install the Git hooks:
+
+```shell
+pixi run pre-commit-install
+```
 
 ### Packaging
 
@@ -69,7 +107,11 @@ Runs all linters and formatters for both backend (`clippy`, `rustfmt`) and front
 pixi run build-packages
 ```
 
-Builds the installable conda packages using rattler-build.
+Builds the conda packages `pixi-gui`, `pixi-gui-web`, `pixi-souk` and `pixi-souk-web` with rattler-build.
+
+## License
+
+Pixi Apps is licensed under the [Functional Source License, Version 1.1, MIT Future License](LICENSE.md).
 
 ## Support
 

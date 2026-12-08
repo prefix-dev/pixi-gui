@@ -14,6 +14,7 @@ import {
   type GlobalEnvironment,
   listEnvironments,
 } from "shared/lib/pixi/global/list";
+import { getAppName } from "shared/lib/version";
 import { unwatchManifest, watchManifest } from "shared/lib/watcher";
 import "shared/styles/fonts.css";
 import "shared/styles/globals.css";
@@ -47,6 +48,12 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const router = useRouter();
+
+  useEffect(() => {
+    getAppName().then((appName) => {
+      document.title = appName;
+    });
+  }, []);
 
   // Check for updates once at startup, afterwards only on request
   useEffect(refreshUpdates, []);
