@@ -1,24 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompassIcon, TagIcon } from "lucide-react";
+import { CompassIcon, SearchIcon, TagIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { CircularIcon } from "shared/components/common/circularIcon";
 import { PreferencesGroup } from "shared/components/common/preferencesGroup";
 import { Row } from "shared/components/common/row";
+import { Input } from "shared/components/shadcn/input";
+import { Spinner } from "shared/components/shadcn/spinner";
 import { type PackageMetadata } from "shared/lib/pixi/default/package";
 import { searchPackages } from "shared/lib/pixi/default/search";
 import { channelLabel } from "shared/lib/utils";
 
-import { InstallButton } from "@/components/installButton";
+import { PackageButton } from "@/components/actionButton";
 
-export const Route = createFileRoute("/search")({
-  component: SearchComponent,
+export const Route = createFileRoute("/explore")({
+  component: ExploreComponent,
   validateSearch: (search): { q?: string } => ({
     q: typeof search.q === "string" ? search.q : undefined,
   }),
 });
 
-function SearchComponent() {
+function ExploreComponent() {
   const { q = "" } = Route.useSearch();
   const query = q.trim();
   const navigate = Route.useNavigate();
@@ -76,22 +78,47 @@ function SearchComponent() {
           search: { name: pkg.name, channel: pkg.channel },
         })
       }
-      suffix={<InstallButton pkg={pkg} />}
+      suffix={<PackageButton pkg={pkg} />}
     />
   );
 
-  const placeholder = !query
-    ? "Enter a search term"
-    : !current
-      ? "Searching…"
-      : searchError || "No packages found";
+  const placeholder = searchError || "No packages found";
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="mx-auto max-w-5xl px-pfx-l pb-pfx-l">
-        <PreferencesGroup placeholder={placeholder}>
-          {(results ?? []).map(renderPackage)}
-        </PreferencesGroup>
+    <div className="flex h-full flex-col">
+      {/* Outside of the scrolled results, so it stays at the top */}
+      <div className="mx-auto flex h-15 w-full max-w-5xl px-pfx-l pb-pfx-sm">
+        <Input
+          autoFocus
+          className="flex-1"
+          placeholder="Search for packages…"
+          value={q}
+          // Typing replaces the history entry, so going back leaves the search
+          onChange={(event) =>
+            navigate({
+              search: { q: event.target.value || undefined },
+              replace: true,
+            })
+          }
+          onKeyDown={(event) => {
+            if (event.key === "Escape") navigate({ search: {}, replace: true });
+          }}
+          icon={<SearchIcon />}
+        />
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex min-h-full max-w-5xl flex-col px-pfx-l pb-pfx-l">
+          {query &&
+            (current ? (
+              <PreferencesGroup placeholder={placeholder}>
+                {(results ?? []).map(renderPackage)}
+              </PreferencesGroup>
+            ) : (
+              <div className="flex flex-1 items-center justify-center">
+                <Spinner className="size-8" />
+              </div>
+            ))}
+        </div>
       </div>
     </div>
   );

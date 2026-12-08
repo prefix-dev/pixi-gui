@@ -10,12 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as InstalledRouteImport } from './routes/installed'
 import { Route as PackageRouteImport } from './routes/package'
-import { Route as SearchRouteImport } from './routes/search'
+import { Route as UpdatesRouteImport } from './routes/updates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstalledRoute = InstalledRouteImport.update({
+  id: '/installed',
+  path: '/installed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackageRoute = PackageRouteImport.update({
@@ -23,40 +35,48 @@ const PackageRoute = PackageRouteImport.update({
   path: '/package',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
+const UpdatesRoute = UpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
+  '/installed': typeof InstalledRoute
   '/package': typeof PackageRoute
-  '/search': typeof SearchRoute
+  '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
+  '/installed': typeof InstalledRoute
   '/package': typeof PackageRoute
-  '/search': typeof SearchRoute
+  '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
+  '/installed': typeof InstalledRoute
   '/package': typeof PackageRoute
-  '/search': typeof SearchRoute
+  '/updates': typeof UpdatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/package' | '/search'
+  fullPaths: '/' | '/explore' | '/installed' | '/package' | '/updates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/package' | '/search'
-  id: '__root__' | '/' | '/package' | '/search'
+  to: '/' | '/explore' | '/installed' | '/package' | '/updates'
+  id: '__root__' | '/' | '/explore' | '/installed' | '/package' | '/updates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExploreRoute: typeof ExploreRoute
+  InstalledRoute: typeof InstalledRoute
   PackageRoute: typeof PackageRoute
-  SearchRoute: typeof SearchRoute
+  UpdatesRoute: typeof UpdatesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,6 +88,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/installed': {
+      id: '/installed'
+      path: '/installed'
+      fullPath: '/installed'
+      preLoaderRoute: typeof InstalledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/package': {
       id: '/package'
       path: '/package'
@@ -75,11 +109,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PackageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
+    '/updates': {
+      id: '/updates'
+      path: '/updates'
+      fullPath: '/updates'
+      preLoaderRoute: typeof UpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -87,8 +121,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExploreRoute: ExploreRoute,
+  InstalledRoute: InstalledRoute,
   PackageRoute: PackageRoute,
-  SearchRoute: SearchRoute,
+  UpdatesRoute: UpdatesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -34,15 +34,27 @@ import {
 import { openShortcut } from "shared/lib/pixi/global/global";
 import { channelLabel, openExternal } from "shared/lib/utils";
 
-import { InstallButton } from "@/components/installButton";
+import {
+  InstallButton,
+  UninstallButton,
+  UpdateButton,
+} from "@/components/actionButton";
 
 import { findEnvironment } from "@/lib/environments";
 
 export const Route = createFileRoute("/package")({
   component: PackageComponent,
-  validateSearch: (search): { name: string; channel: string } => ({
+  validateSearch: (
+    search,
+  ): {
+    name: string;
+    channel: string;
+    environment?: string;
+  } => ({
     name: typeof search.name === "string" ? search.name : "",
     channel: typeof search.channel === "string" ? search.channel : "",
+    environment:
+      typeof search.environment === "string" ? search.environment : undefined,
   }),
 });
 
@@ -57,7 +69,7 @@ const LINKS: Record<PackageLink["kind"], { label: string; icon: LucideIcon }> =
   };
 
 function PackageComponent() {
-  const { name, channel } = Route.useSearch();
+  const { name, channel, environment: environmentName } = Route.useSearch();
   const { environments } = getRouteApi("__root__").useLoaderData();
 
   const [response, setResponse] = useState<{
@@ -87,9 +99,11 @@ function PackageComponent() {
     };
   }, [name, channel]);
 
-  const environment = pkg
-    ? findEnvironment(environments, pkg.name, pkg.channel_url)
-    : undefined;
+  const environment = !pkg
+    ? undefined
+    : environmentName !== undefined
+      ? environments.find((environment) => environment.name === environmentName)
+      : findEnvironment(environments, pkg.name, pkg.channel_url);
 
   const information = pkg
     ? [
@@ -138,7 +152,14 @@ function PackageComponent() {
                     Open
                   </Button>
                 )}
-                <InstallButton pkg={pkg} labeled />
+                {environment && (
+                  <UpdateButton environment={environment} labeled />
+                )}
+                {environment ? (
+                  <UninstallButton environment={environment} labeled />
+                ) : (
+                  <InstallButton pkg={pkg} labeled />
+                )}
               </div>
             )
           }
