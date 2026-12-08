@@ -52,7 +52,7 @@ const SESSION_GRACE_PERIOD: Duration = Duration::from_secs(30);
 
 pub struct Config {
     pub app: AppInfo,
-    pub open_path: &'static str,
+    pub open_path: Option<&'static str>,
 
     /// Port to listen on, unless set on the command line
     pub port: u16,
@@ -81,9 +81,9 @@ pub fn run(config: Config) {
     let cli: Cli = config.app.parse();
     let port = cli.port.unwrap_or(config.port);
 
-    let route = match cli.path.absolute(None) {
-        Some(path) => path_route(config.open_path, &path),
-        None => "/".to_string(),
+    let route = match (config.open_path, cli.path.absolute(None)) {
+        (Some(open_path), Some(path)) => path_route(open_path, &path),
+        _ => "/".to_string(),
     };
 
     let runtime = tokio::runtime::Runtime::new().expect("Failed to start the tokio runtime");
