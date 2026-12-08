@@ -123,9 +123,9 @@ export function findEnvironment(
 export function environmentPackage(
   environment: GlobalEnvironment,
   defaultChannels: string[],
-): { name: string; channel: string } | undefined {
+): { name: string; channel: string; environment: string } | undefined {
   const [pkg, ...rest] = environment.dependencies;
   const channel = environment.channels[0]?.channel ?? defaultChannels[0];
   if (!pkg || rest.length > 0 || !channel) return undefined;
-  return { name: pkg.name, channel };
+  return { name: pkg.name, channel, environment: environment.name };
 }
