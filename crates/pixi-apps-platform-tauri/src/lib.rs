@@ -16,7 +16,7 @@ pub use pixi_apps_backend::{AppInfo, app_info};
 
 pub struct Config {
     pub app: AppInfo,
-    pub open_path: &'static str,
+    pub open_path: Option<&'static str>,
 }
 
 #[derive(Parser)]
@@ -64,9 +64,9 @@ pub fn run(config: Config, context: tauri::Context) {
         }
     }
 
-    let open = move |app: &AppHandle, path: Option<&Path>| match path {
-        Some(path) => window::ensure_window(app, &path_route(config.open_path, path)),
-        None => window::create_default_window(app),
+    let open = move |app: &AppHandle, path: Option<&Path>| match (config.open_path, path) {
+        (Some(open_path), Some(path)) => window::ensure_window(app, &path_route(open_path, path)),
+        _ => window::create_default_window(app),
     };
 
     let (state, mut event_receiver) = State::new(config.app);

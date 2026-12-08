@@ -10,7 +10,7 @@ fn main() {
     pixi_apps_platform_tauri::run(
         Config {
             app: app_info!(),
-            open_path: "/install/",
+            open_path: None,
         },
         tauri::generate_context!(),
     );

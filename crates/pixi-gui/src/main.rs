@@ -10,7 +10,7 @@ fn main() {
     pixi_apps_platform_tauri::run(
         Config {
             app: app_info!(),
-            open_path: "/workspace/",
+            open_path: Some("/workspace/"),
         },
         tauri::generate_context!(),
     );
