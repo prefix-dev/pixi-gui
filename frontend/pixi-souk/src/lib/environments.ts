@@ -11,6 +11,7 @@ export type BusyAction = "install" | "uninstall" | "update";
 let busy: ReadonlyMap<string, BusyAction> = new Map();
 let updates: ReadonlyMap<string, PackageUpdate[]> = new Map();
 let updatesCheck = 0;
+let changedSinceCheck = new Set<string>();
 let checkingUpdates = false;
 const listeners = new Set<() => void>();
 
@@ -43,12 +44,17 @@ export function setBusyEnvironment(
 /** Checks all environments for updates in the background */
 export function refreshUpdates() {
   const check = ++updatesCheck;
+  changedSinceCheck = new Set();
   checkingUpdates = true;
   listeners.forEach((listener) => listener());
   checkEnvironmentUpdates()
     .then((result) => {
       if (check !== updatesCheck) return;
-      updates = new Map(result.map(({ name, packages }) => [name, packages]));
+      updates = new Map(
+        result
+          .filter(({ name }) => !changedSinceCheck.has(name))
+          .map(({ name, packages }) => [name, packages]),
+      );
     })
     .catch((error) => {
       console.error("Failed to check for updates:", error);
@@ -63,7 +69,10 @@ export function refreshUpdates() {
 /** Drops the updates of `environmentNames`, e.g. once they are updated, until the next check */
 export function dismissUpdates(environmentNames: string[]) {
   const next = new Map(updates);
-  environmentNames.forEach((name) => next.delete(name));
+  environmentNames.forEach((name) => {
+    next.delete(name);
+    changedSinceCheck.add(name);
+  });
   updates = next;
   listeners.forEach((listener) => listener());
 }
