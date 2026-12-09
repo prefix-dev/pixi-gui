@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { sampleSize } from "es-toolkit";
 import {
   CodeIcon,
@@ -21,7 +21,7 @@ import { Input } from "shared/components/shadcn/input";
 import { Spinner } from "shared/components/shadcn/spinner";
 import {
   type PackageMetadata,
-  packageMetadata,
+  packagesMetadata,
 } from "shared/lib/pixi/default/package";
 import { searchPackages } from "shared/lib/pixi/default/search";
 import { channelLabel, cn } from "shared/lib/utils";
@@ -29,7 +29,6 @@ import { channelLabel, cn } from "shared/lib/utils";
 import { PackageButton } from "@/components/actionButton";
 
 import curated from "@/lib/curated.json";
-import { isInstallable } from "@/lib/environments";
 
 export const Route = createFileRoute("/explore")({
   component: ExploreComponent,
@@ -86,13 +85,42 @@ function ExploreComponent() {
   const query = q.trim();
   const navigate = Route.useNavigate();
 
-  // Picked once per visit, so the sections stay put while searching
-  const [sections] = useState(() =>
-    curated.sections.map(({ title, packages }) => ({
-      title,
-      packages: sampleSize(packages, 4),
-    })),
-  );
+  // The curated sections, with up to 4 of their packages. Picked once per visit, so the
+  // sections stay put while searching.
+  const [sections, setSections] = useState<{
+    sections?: { title: string; packages: PackageMetadata[] }[];
+    error?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    packagesMetadata(
+      curated.sections.flatMap(({ packages }) => packages),
+      "conda-forge",
+    )
+      .then((found) => {
+        if (cancelled) return;
+        const byName = new Map(found.map((pkg) => [pkg.name, pkg]));
+        setSections({
+          sections: curated.sections.map(({ title, packages }) => ({
+            title,
+            packages: sampleSize(
+              packages.flatMap((name) => byName.get(name) ?? []),
+              4,
+            ),
+          })),
+        });
+      })
+      .catch((error) => {
+        console.error("Failed to load the curated packages:", error);
+        if (!cancelled) setSections({ error: "Couldn't load packages" });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // The latest response, with the query it belongs to
   const [response, setResponse] = useState<{
@@ -202,54 +230,28 @@ function ExploreComponent() {
               />
             ))}
           </ul>
-          {sections.map(({ title, packages }) => (
-            <CuratedSection key={title} title={title} packages={packages} />
-          ))}
+          {sections?.sections
+            ? sections.sections
+                .filter(({ packages }) => packages.length)
+                .map(({ title, packages }) => (
+                  <PreferencesGroup key={title} title={title}>
+                    {packages.map((pkg) => (
+                      <PackageRow key={pkg.name} pkg={pkg} />
+                    ))}
+                  </PreferencesGroup>
+                ))
+            : curated.sections.map(({ title }) => (
+                <PreferencesGroup
+                  key={title}
+                  title={title}
+                  placeholder={sections?.error ?? "Loading…"}
+                >
+                  {[]}
+                </PreferencesGroup>
+              ))}
         </div>
       </div>
     </div>
-  );
-}
-
-function CuratedSection({
-  title,
-  packages,
-}: {
-  title: string;
-  packages: string[];
-}) {
-  const { platform } = getRouteApi("__root__").useLoaderData();
-  const [loaded, setLoaded] = useState<PackageMetadata[] | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.allSettled(
-      packages.map((name) => packageMetadata(name, "conda-forge")),
-    ).then((results) => {
-      if (cancelled) return;
-      setLoaded(
-        // Leaves out packages without a build for this machine
-        results.flatMap((result) =>
-          result.status === "fulfilled" && isInstallable(result.value, platform)
-            ? [result.value]
-            : [],
-        ),
-      );
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [packages, platform]);
-
-  return (
-    <PreferencesGroup
-      title={title}
-      placeholder={loaded ? "Couldn't load packages" : "Loading…"}
-    >
-      {(loaded ?? []).map((pkg) => (
-        <PackageRow key={pkg.name} pkg={pkg} />
-      ))}
-    </PreferencesGroup>
   );
 }
 

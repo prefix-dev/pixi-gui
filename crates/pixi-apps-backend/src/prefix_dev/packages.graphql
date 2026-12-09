@@ -1,0 +1,14 @@
+query PackagesQuery($channel: String!, $names: [String!]!, $limit: Int!) {
+  channel(name: $channel) {
+    packages(filters: { name: { isIn: $names } }, limit: $limit) {
+      page {
+        name
+        summary
+        latestVersion {
+          version
+        }
+        platforms
+      }
+    }
+  }
+}

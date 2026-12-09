@@ -9,7 +9,7 @@ mod channels;
 mod package;
 mod search;
 
-pub use package::package_metadata;
+pub use package::{package_metadata, packages_metadata};
 pub use search::{SearchHit, search};
 
 const GRAPHQL_URL: &str = "https://prefix.dev/api/graphql";
