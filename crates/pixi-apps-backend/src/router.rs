@@ -54,6 +54,7 @@ pub async fn dispatch(session: Session, cmd: &str, args: Value) -> Result<Value,
         [
             default::config::default_channels,
             default::package::package_metadata,
+            default::package::packages_metadata,
             default::search::search_packages,
             global::global::manifest,
             global::global::open_shortcut,

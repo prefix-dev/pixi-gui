@@ -1,0 +1,100 @@
+{
+  "suggestedQueries": [
+    "python",
+    "rust",
+    "nodejs",
+    "go",
+    "openjdk",
+    "ruby",
+    "git",
+    "jupyterlab",
+    "ffmpeg",
+    "pandoc",
+    "sqlite",
+    "cmake"
+  ],
+  "sections": [
+    {
+      "title": "Desktop Apps",
+      "packages": [
+        "zed",
+        "ghostty",
+        "alacritty",
+        "podman-desktop",
+        "pgadmin4-desktop",
+        "gaphor",
+        "tuxguitar",
+        "panoply",
+        "fastpotify",
+        "shortwave"
+      ]
+    },
+    {
+      "title": "Command-Line Essentials",
+      "packages": [
+        "bat",
+        "ripgrep",
+        "fd-find",
+        "eza",
+        "zoxide",
+        "fzf",
+        "jq",
+        "btop",
+        "chezmoi",
+        "git-delta",
+        "tealdeer",
+        "dust",
+        "hyperfine"
+      ]
+    },
+    {
+      "title": "Editors",
+      "packages": ["helix", "nvim", "micro", "vim", "nano", "emacs", "kakoune"]
+    },
+    {
+      "title": "Shells & Terminal",
+      "packages": [
+        "nushell",
+        "fish",
+        "zsh",
+        "xonsh",
+        "starship",
+        "carapace",
+        "tmux",
+        "zellij",
+        "yazi"
+      ]
+    },
+    {
+      "title": "Developer Tools",
+      "packages": [
+        "gh",
+        "lazygit",
+        "diffle",
+        "kache",
+        "just",
+        "ruff",
+        "uv",
+        "cmake",
+        "ninja",
+        "rattler-build",
+        "pre-commit",
+        "typos",
+        "shellcheck",
+        "taplo"
+      ]
+    },
+    {
+      "title": "Documents & Media",
+      "packages": [
+        "pandoc",
+        "ffmpeg",
+        "imagemagick",
+        "yt-dlp",
+        "typst",
+        "tectonic",
+        "graphviz"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { uniq } from "es-toolkit";
 import {
   BracesIcon,
   ChevronDownIcon,
@@ -162,14 +163,10 @@ export function TaskDialog({
     if (open && workspace) {
       listTask(workspace.manifest)
         .then((tasks) => {
-          // Flatten all tasks from all environments
-          const allTaskNames: string[] = [];
-          for (const envTasks of Object.values(tasks)) {
-            allTaskNames.push(...Object.keys(envTasks));
-          }
-          // Remove duplicates and sort
-          const uniqueTasks = Array.from(new Set(allTaskNames)).sort();
-          setAvailableTasks(uniqueTasks);
+          // The task names of all environments, each once
+          setAvailableTasks(
+            uniq(Object.values(tasks).flatMap(Object.keys)).sort(),
+          );
         })
         .catch(console.error);
     }

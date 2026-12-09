@@ -1,4 +1,5 @@
 import { getRouteApi } from "@tanstack/react-router";
+import { sortBy } from "es-toolkit";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -155,41 +156,38 @@ export function Manifest() {
               </Button>
             }
           >
-            {environments
-              .sort((a, b) => {
-                // Keep "default" first
-                if (a.name === "default") return -1;
-                if (b.name === "default") return 1;
-                return a.name.localeCompare(b.name);
-              })
-              .map((env) => (
-                <Row
-                  key={env.name}
-                  title={env.name}
-                  subtitle={
-                    env.solve_group
-                      ? `"${env.solve_group}" solve group`
-                      : undefined
-                  }
-                  onClick={() => setIsEditingEnvironment(env)}
-                  prefix={<CircularIcon icon="environment" />}
-                  suffix={env.features.map((feature) => (
-                    <Badge
-                      variant="nested"
-                      key={feature}
-                      icon="feature"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        document
-                          .getElementById(`feature-${feature}`)
-                          ?.scrollIntoView({ behavior: "smooth" });
-                      }}
-                    >
-                      {feature}
-                    </Badge>
-                  ))}
-                />
-              ))}
+            {sortBy(environments, [
+              // Keep "default" first
+              (env) => env.name !== "default",
+              "name",
+            ]).map((env) => (
+              <Row
+                key={env.name}
+                title={env.name}
+                subtitle={
+                  env.solve_group
+                    ? `"${env.solve_group}" solve group`
+                    : undefined
+                }
+                onClick={() => setIsEditingEnvironment(env)}
+                prefix={<CircularIcon icon="environment" />}
+                suffix={env.features.map((feature) => (
+                  <Badge
+                    variant="nested"
+                    key={feature}
+                    icon="feature"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      document
+                        .getElementById(`feature-${feature}`)
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
+                    {feature}
+                  </Badge>
+                ))}
+              />
+            ))}
           </PreferencesGroup>
 
           {/* Features */}
@@ -208,24 +206,22 @@ export function Manifest() {
               </Button>
             }
           >
-            {[...localFeatures]
-              .sort((a, b) => {
-                if (a.name === "default") return -1;
-                if (b.name === "default") return 1;
-                return a.name.localeCompare(b.name);
-              })
-              .map((feature) => (
-                <Feature
-                  key={feature.name}
-                  feature={feature}
-                  workspace={workspace}
-                  onRemove={() => {
-                    setLocalFeatures((prev) =>
-                      prev.filter((f) => f.name !== feature.name),
-                    );
-                  }}
-                />
-              ))}
+            {sortBy(localFeatures, [
+              // Keep "default" first
+              (feature) => feature.name !== "default",
+              "name",
+            ]).map((feature) => (
+              <Feature
+                key={feature.name}
+                feature={feature}
+                workspace={workspace}
+                onRemove={() => {
+                  setLocalFeatures((prev) =>
+                    prev.filter((f) => f.name !== feature.name),
+                  );
+                }}
+              />
+            ))}
           </PreferencesGroup>
         </>
       )}

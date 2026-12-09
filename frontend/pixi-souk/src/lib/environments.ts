@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 
+import type { PackageMetadata } from "shared/lib/pixi/default/package";
 import type { GlobalEnvironment } from "shared/lib/pixi/global/list";
 import {
   type PackageUpdate,
@@ -20,6 +21,13 @@ const listeners = new Set<() => void>();
 /** The key of an environment in `busy` */
 const busyKey = (environmentName: string, channelUrl: string) =>
   `${channelUrl}/${environmentName}`;
+
+export function isInstallable(pkg: PackageMetadata, platform: string | null) {
+  return (
+    platform === null ||
+    pkg.platforms.some((p) => p === platform || p === "noarch")
+  );
+}
 
 /** The URL of the channel an environment comes from, its first one */
 export function environmentChannelUrl(environment: GlobalEnvironment): string {

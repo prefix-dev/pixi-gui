@@ -19,6 +19,7 @@ import {
   environmentChannelUrl,
   findEnvironment,
   isBusyEnvironmentName,
+  isInstallable,
   setBusyEnvironment,
   useBusyEnvironments,
   useUpdates,
@@ -46,6 +47,8 @@ type BaseProps = {
   running: boolean;
   /** Shows the labeled button less prominently than a primary action */
   secondary?: boolean;
+  /** Disables the button, as its action can't be done, e.g. installing a package without a build for this machine */
+  disabled?: boolean;
   /** Shows the label next to the icon */
   labeled?: boolean;
   onClick: () => void;
@@ -56,7 +59,7 @@ function ActionButtonBase(props: BaseProps) {
   return props.labeled ? (
     <Button
       variant={props.secondary ? "secondary" : "default"}
-      disabled={props.busy}
+      disabled={props.busy || props.disabled}
       onClick={props.onClick}
     >
       {icon}
@@ -67,7 +70,7 @@ function ActionButtonBase(props: BaseProps) {
       size="icon"
       variant="ghost"
       title={props.running ? props.runningTitle : (props.title ?? props.label)}
-      disabled={props.busy}
+      disabled={props.busy || props.disabled}
       onClick={props.onClick}
     >
       {icon}
@@ -102,8 +105,9 @@ export function InstallButton({
   labeled?: boolean;
 }) {
   const router = useRouter();
-  const { environments, defaultChannels } =
+  const { environments, defaultChannels, platform } =
     getRouteApi("__root__").useLoaderData();
+  const installable = isInstallable(pkg, platform);
   const busyAction = environmentBusyAction(
     useBusyEnvironments(),
     pkg.name,
@@ -140,7 +144,7 @@ export function InstallButton({
       // The package's channel stays first, as it identifies the environment's origin.
       await installEnvironment(
         pkg.name,
-        [{ name: pkg.name, channel: pkg.channel }],
+        { [pkg.name]: { channel: pkg.channel } },
         {
           channels: [
             pkg.channel,
@@ -169,6 +173,7 @@ export function InstallButton({
       runningTitle="Installing…"
       busy={busyAction !== undefined}
       running={busyAction === "install"}
+      disabled={!installable}
       labeled={labeled}
       onClick={() => void install()}
     />

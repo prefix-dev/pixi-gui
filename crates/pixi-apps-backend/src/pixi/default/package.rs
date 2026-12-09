@@ -155,3 +155,33 @@ pub async fn package_metadata(
     })
     .await
 }
+
+#[command]
+pub async fn packages_metadata(
+    session: Session,
+    names: Vec<PackageName>,
+    channel: NamedChannelOrUrl,
+) -> Result<Vec<PackageMetadata>, Error> {
+    spawn_local(move || async move {
+        let context = utils::global_context(session).await?;
+        let config = context.project().config().clone();
+
+        // Dev builds skip authentication: reading the credentials from the macOS keychain
+        // prompts on every rebuild, as the changing code signature invalidates "Always Allow"
+        #[cfg(debug_assertions)]
+        let client = reqwest_middleware::ClientWithMiddleware::from(
+            reqwest_middleware::reqwest::Client::new(),
+        );
+        #[cfg(not(debug_assertions))]
+        let client = context
+            .project()
+            .authenticated_client()
+            .into_diagnostic()?
+            .client()
+            .clone();
+
+        prefix_dev::packages_metadata(&client, &channel, config.global_channel_config(), &names)
+            .await
+    })
+    .await
+}

@@ -26,3 +26,10 @@ export async function packageMetadata(
 ): Promise<PackageMetadata> {
   return await invoke("default/package_metadata", { name, channel });
 }
+
+export async function packagesMetadata(
+  names: string[],
+  channel: string,
+): Promise<PackageMetadata[]> {
+  return await invoke("default/packages_metadata", { names, channel });
+}

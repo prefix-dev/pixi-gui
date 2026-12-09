@@ -1,4 +1,5 @@
 import { getRouteApi } from "@tanstack/react-router";
+import { sortBy, sumBy } from "es-toolkit";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -7,7 +8,6 @@ import {
   CpuIcon,
   MaximizeIcon,
   MinimizeIcon,
-  SearchIcon,
 } from "lucide-react";
 import prettyBytes from "pretty-bytes";
 import { useEffect, useState } from "react";
@@ -316,12 +316,12 @@ export function Inspect() {
               {/* Search */}
               <Input
                 value={localSearch}
-                onChange={(event) => setLocalSearch(event.target.value)}
+                onValueChange={setLocalSearch}
                 placeholder="Search…"
                 autoComplete="off"
                 spellCheck={false}
                 autoCorrect="off"
-                icon={<SearchIcon />}
+                variant="search"
                 size="sm"
                 className="w-48"
               />
@@ -340,17 +340,15 @@ export function Inspect() {
                     value={selectedEnvironment}
                     onValueChange={setSelectedEnvironment}
                   >
-                    {[...environments]
-                      .sort((a, b) => {
-                        if (a.name === "default") return -1;
-                        if (b.name === "default") return 1;
-                        return a.name.localeCompare(b.name);
-                      })
-                      .map((env) => (
-                        <DropdownMenuRadioItem key={env.name} value={env.name}>
-                          {env.name}
-                        </DropdownMenuRadioItem>
-                      ))}
+                    {sortBy(environments, [
+                      // Keep "default" first
+                      (env) => env.name !== "default",
+                      "name",
+                    ]).map((env) => (
+                      <DropdownMenuRadioItem key={env.name} value={env.name}>
+                        {env.name}
+                      </DropdownMenuRadioItem>
+                    ))}
                   </DropdownMenuRadioGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -385,9 +383,9 @@ export function Inspect() {
                 {filteredPackages.length}{" "}
                 {filteredPackages.length === 1 ? "package" : "packages"}
                 {(() => {
-                  const totalBytes = filteredPackages.reduce(
-                    (sum, pkg) => sum + (pkg.size_bytes ?? 0),
-                    0,
+                  const totalBytes = sumBy(
+                    filteredPackages,
+                    (pkg) => pkg.size_bytes ?? 0,
                   );
                   return totalBytes > 0 ? ` (${prettyBytes(totalBytes)})` : "";
                 })()}

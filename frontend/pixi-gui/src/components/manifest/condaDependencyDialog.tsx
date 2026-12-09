@@ -1,4 +1,4 @@
-import { PackageIcon, PencilIcon, SearchIcon, Trash2Icon } from "lucide-react";
+import { PackageIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -321,14 +321,14 @@ export function CondaDependencyDialog({
                 <Input
                   placeholder="Search for Conda packages…"
                   value={packageSearch}
-                  onChange={(event) => {
-                    setPackageSearch(event.target.value);
+                  onValueChange={(value) => {
+                    setPackageSearch(value);
                     // Clear results immediately when search changes
                     setSearchResults([]);
                     setError("");
                     setIsSearching(false);
                   }}
-                  icon={<SearchIcon />}
+                  variant="search"
                   suffix={isSearching && <Spinner />}
                 />
 

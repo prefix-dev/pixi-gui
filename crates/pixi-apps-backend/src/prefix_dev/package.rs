@@ -1,6 +1,6 @@
 use graphql_client::GraphQLQuery;
 use miette::IntoDiagnostic;
-use pixi_api::rattler_conda_types::{ChannelConfig, NamedChannelOrUrl, PackageName};
+use pixi_api::rattler_conda_types::{ChannelConfig, NamedChannelOrUrl, PackageName, Subdir};
 use reqwest_middleware::ClientWithMiddleware;
 use serde_json::Value;
 
@@ -17,6 +17,13 @@ use package_query::UrlKind;
     query_path = "src/prefix_dev/package.graphql"
 )]
 struct PackageQuery;
+
+#[derive(GraphQLQuery)]
+#[graphql(
+    schema_path = "schemas/prefix_dev.graphql",
+    query_path = "src/prefix_dev/packages.graphql"
+)]
+struct PackagesQuery;
 
 /// The `JSON` scalar of the schema, graphql_client looks it up by that name
 #[allow(clippy::upper_case_acronyms)]
@@ -122,4 +129,72 @@ pub async fn package_metadata(
         maintainers,
         downloads: package.total_count,
     }))
+}
+
+pub async fn packages_metadata(
+    client: &ClientWithMiddleware,
+    named: &NamedChannelOrUrl,
+    channel_config: &ChannelConfig,
+    names: &[PackageName],
+) -> Result<Vec<PackageMetadata>, Error> {
+    // Channel is not indexed by prefix.dev -> no metadata from prefix.dev
+    let Some(indexed) = indexed_channels(client, std::slice::from_ref(named), channel_config)
+        .await?
+        .remove(named)
+    else {
+        return Ok(Vec::new());
+    };
+
+    // prefix.dev returns at most 50 packages per page, so larger lists are asked for in chunks
+    let mut packages = Vec::new();
+    for chunk in names.chunks(50) {
+        let variables = packages_query::Variables {
+            channel: indexed.clone(),
+            names: chunk
+                .iter()
+                .map(|name| name.as_normalized().to_string())
+                .collect(),
+            limit: chunk.len() as i64,
+        };
+        let Some(channel) = run::<PackagesQuery>(client, variables).await?.channel else {
+            return Ok(Vec::new());
+        };
+        packages.extend(channel.packages.page);
+    }
+
+    let channel_url = utils::channel_url(named, channel_config).into_diagnostic()?;
+    let installable = utils::installable_platforms();
+
+    // Values rattler can't parse are left out
+    Ok(packages
+        .into_iter()
+        .filter_map(|package| {
+            let platforms: Vec<Subdir> = package
+                .platforms
+                .iter()
+                .filter_map(|platform| platform.parse().ok())
+                .collect();
+            if !installable
+                .iter()
+                .any(|platform| platforms.contains(platform))
+            {
+                return None;
+            }
+
+            Some(PackageMetadata {
+                name: PackageName::try_from(package.name).ok()?,
+                channel: named.clone(),
+                channel_url: channel_url.clone(),
+                summary: package.summary,
+                latest_version: package.latest_version.version.parse().ok(),
+                platforms,
+                description: None,
+                license: None,
+                versions: Vec::new(),
+                links: Vec::new(),
+                maintainers: Vec::new(),
+                downloads: None,
+            })
+        })
+        .collect())
 }
