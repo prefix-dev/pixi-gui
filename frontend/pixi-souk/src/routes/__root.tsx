@@ -14,6 +14,7 @@ import {
   type GlobalEnvironment,
   listEnvironments,
 } from "shared/lib/pixi/global/list";
+import { currentPlatform } from "shared/lib/pixi/workspace/workspace";
 import { getAppName } from "shared/lib/version";
 import { unwatchManifest, watchManifest } from "shared/lib/watcher";
 import "shared/styles/fonts.css";
@@ -26,11 +27,12 @@ import { refreshUpdates } from "@/lib/environments";
 export interface RootLoaderData {
   environments: GlobalEnvironment[];
   defaultChannels: string[];
+  platform: string | null;
 }
 
 export const Route = createRootRoute({
   loader: async (): Promise<RootLoaderData> => {
-    const [environments, channels] = await Promise.all([
+    const [environments, channels, platform] = await Promise.all([
       listEnvironments().catch((error) => {
         console.error("Failed to list the global environments:", error);
         return [];
@@ -39,8 +41,12 @@ export const Route = createRootRoute({
         console.error("Failed to get the default channels:", error);
         return [];
       }),
+      currentPlatform().catch((error) => {
+        console.error("Failed to get the current platform:", error);
+        return null;
+      }),
     ]);
-    return { environments, defaultChannels: channels };
+    return { environments, defaultChannels: channels, platform };
   },
   staleTime: Infinity,
   component: RootComponent,

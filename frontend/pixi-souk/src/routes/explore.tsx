@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { sampleSize } from "es-toolkit";
 import {
   CodeIcon,
@@ -29,6 +29,7 @@ import { channelLabel, cn } from "shared/lib/utils";
 import { PackageButton } from "@/components/actionButton";
 
 import curated from "@/lib/curated.json";
+import { isInstallable } from "@/lib/environments";
 
 export const Route = createFileRoute("/explore")({
   component: ExploreComponent,
@@ -217,6 +218,7 @@ function CuratedSection({
   title: string;
   packages: string[];
 }) {
+  const { platform } = getRouteApi("__root__").useLoaderData();
   const [loaded, setLoaded] = useState<PackageMetadata[] | null>(null);
 
   useEffect(() => {
@@ -226,15 +228,18 @@ function CuratedSection({
     ).then((results) => {
       if (cancelled) return;
       setLoaded(
+        // Leaves out packages without a build for this machine
         results.flatMap((result) =>
-          result.status === "fulfilled" ? [result.value] : [],
+          result.status === "fulfilled" && isInstallable(result.value, platform)
+            ? [result.value]
+            : [],
         ),
       );
     });
     return () => {
       cancelled = true;
     };
-  }, [packages]);
+  }, [packages, platform]);
 
   return (
     <PreferencesGroup
