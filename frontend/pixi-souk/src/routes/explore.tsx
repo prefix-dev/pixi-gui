@@ -80,19 +80,24 @@ const headerIcons = [
   },
 ];
 
+// Kept across visits, so going back to Explore shows the same packages
+let cachedSections:
+  { title: string; packages: PackageMetadata[] }[] | undefined;
+
 function ExploreComponent() {
   const { q = "" } = Route.useSearch();
   const query = q.trim();
   const navigate = Route.useNavigate();
 
-  // The curated sections, with up to 4 of their packages. Picked once per visit, so the
-  // sections stay put while searching.
+  // The curated sections, with up to 4 of their packages. Picked once, so the sections stay put
+  // while searching and when coming back.
   const [sections, setSections] = useState<{
-    sections?: { title: string; packages: PackageMetadata[] }[];
+    sections?: typeof cachedSections;
     error?: string;
-  } | null>(null);
+  } | null>(() => (cachedSections ? { sections: cachedSections } : null));
 
   useEffect(() => {
+    if (cachedSections) return;
     let cancelled = false;
 
     packagesMetadata(
@@ -100,17 +105,15 @@ function ExploreComponent() {
       "conda-forge",
     )
       .then((found) => {
-        if (cancelled) return;
         const byName = new Map(found.map((pkg) => [pkg.name, pkg]));
-        setSections({
-          sections: curated.sections.map(({ title, packages }) => ({
-            title,
-            packages: sampleSize(
-              packages.flatMap((name) => byName.get(name) ?? []),
-              4,
-            ),
-          })),
-        });
+        cachedSections = curated.sections.map(({ title, packages }) => ({
+          title,
+          packages: sampleSize(
+            packages.flatMap((name) => byName.get(name) ?? []),
+            4,
+          ),
+        }));
+        if (!cancelled) setSections({ sections: cachedSections });
       })
       .catch((error) => {
         console.error("Failed to load the curated packages:", error);
