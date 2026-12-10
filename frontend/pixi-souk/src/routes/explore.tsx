@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { sampleSize } from "es-toolkit";
+import { shuffle } from "es-toolkit";
 import {
   CodeIcon,
   CompassIcon,
@@ -108,10 +108,10 @@ function ExploreComponent() {
         const byName = new Map(found.map((pkg) => [pkg.name, pkg]));
         cachedSections = curated.sections.map(({ title, packages }) => ({
           title,
-          packages: sampleSize(
+          // Not every package is available on every platform, so a section can have fewer than 4
+          packages: shuffle(
             packages.flatMap((name) => byName.get(name) ?? []),
-            4,
-          ),
+          ).slice(0, 4),
         }));
         if (!cancelled) setSections({ sections: cachedSections });
       })
