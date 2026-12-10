@@ -86,6 +86,13 @@ export default defineConfig([
     extends: ["css/recommended"],
     rules: {
       "css/no-invalid-at-rules": "off", // Allow Tailwind @theme
+      // Tailwind defines the theme variables in imported files the linter doesn't follow
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
+      // Webviews without scrollbar styling ignore these and keep their own scrollbars
+      "css/use-baseline": [
+        "error",
+        { allowProperties: ["scrollbar-color", "scrollbar-width"] },
+      ],
     },
   },
   prettier,
