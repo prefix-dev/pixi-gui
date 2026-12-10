@@ -44,6 +44,22 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Windows draws classic scrollbars, which otherwise stay light in dark mode */
+@layer base {
+  :root {
+    color-scheme: light dark;
+    scrollbar-color: var(--color-pfxgsl-300) transparent;
+
+    @variant dark {
+      scrollbar-color: var(--color-pfxgsd-600) transparent;
+    }
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+}
+
 :root {
   --radius: var(--radius-pfx-m);
   --background: oklch(1 0 0);
