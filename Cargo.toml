@@ -33,8 +33,8 @@ memchr = "2.8.3"
 memory-serve = "2"
 miette = "7"
 nix = "0.32.0"
-notify = "8"
-notify-debouncer-full = "0.7"
+notify = "9"
+notify-debouncer-full = "0.8"
 open = "5"
 percent-encoding = "2"
 portable-pty = "0.9"
@@ -47,7 +47,7 @@ strip-ansi-escapes = "0.2"
 strum = { version = "0.28", features = ["derive"] }
 subtle = "2"
 syn = { version = "3", features = ["full"] }
-tao = "0.37.0"
+tao = "0.38.0"
 tauri = { version = "~2.12", features = ["devtools"] }
 tauri-build = { version = "2", features = [] }
 tauri-plugin-dialog = "~2.8.0"
